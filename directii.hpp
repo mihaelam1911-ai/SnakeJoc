@@ -1,9 +1,15 @@
-#pragma once
+#ifndef DIRECTII_HPP
+#define DIRECTII_HPP
 
-#include <iostream>
+#include <string>
 
 enum class Direction {
-   Top, Left, Right, Bottom
+    Up,
+    Down,
+    Left,
+    Right
 };
 
-std::ostream& operator<<(std::ostream& out, const Direction& direction);
+std::string DirectionToText(Direction d);
+
+#endif

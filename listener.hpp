@@ -1,6 +1,12 @@
-#pragma once
+#ifndef LISTENER_HPP
+#define LISTENER_HPP
+
+#include "directii.hpp"
+#include <string>
 
 class Listener {
 public:
-   int GetKeyPressed();
+    Direction ReadDirection(const std::string& input) const;
 };
+
+#endif

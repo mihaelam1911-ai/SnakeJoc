@@ -1,9 +1,14 @@
-#pragma once
+#ifndef PAINTER_HPP
+#define PAINTER_HPP
 
 #include "abstractPainter.hpp"
+#include "point.hpp"
+#include <string>
 
-class Painter: public AbstractPainter {
+class Painter : public AbstractPainter {
 public:
-   virtual void DrawImage(Point topLeft, Point bottomRight, char** image);
-   virtual void WriteText(Point position, char* text);
+    void DrawImage(const Point& topLeft, const Point& bottomRight, const std::string& image) const override;
+    void WriteText(const Point& pos, const std::string& text) const override;
 };
+
+#endif
