@@ -1,9 +1,32 @@
-#pragma once
+/**
+ * @file directii.hpp
+ * @project SnakeJoc
+ * @author Mihaela Cernenchi
+ * @year 2026
+ * @brief Definirea directiilor de miscare in joc.
+ */
 
-#include <iostream>
+#ifndef DIRECTII_HPP
+#define DIRECTII_HPP
 
+#include <string>
+
+/**
+ * @enum Direction
+ * @brief Enumeratie pentru directiile posibile de deplasare.
+ */
 enum class Direction {
-   Top, Left, Right, Bottom
+    Up,
+    Down,
+    Left,
+    Right
 };
 
-std::ostream& operator<<(std::ostream& out, const Direction& direction);
+/**
+ * @brief Converteste o valoare Direction in text.
+ * @param d Directia de convertit.
+ * @return Denumirea directiei sub forma de sir de caractere.
+ */
+std::string DirectionToText(Direction d);
+
+#endif

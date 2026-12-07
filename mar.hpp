@@ -1,19 +1,57 @@
-#pragma once
+/**
+ * @file mar.hpp
+ * @project SnakeJoc
+ * @author Mihaela Cernenchi
+ * @year 2026
+ * @brief Definirea clasei Mar pentru obiectele colectabile din joc.
+ */
 
-#include <iostream>
+#ifndef MAR_HPP
+#define MAR_HPP
+
 #include "point.hpp"
+#include <string>
 
+/**
+ * @class Mar
+ * @brief Reprezinta un mar pozitionat pe placa de joc.
+ */
 class Mar {
-   Point _position;
-public:
-   Mar();
-   Mar(const Point& position);
-   Mar(const Mar& other);
-   Point GetPosition() const;
+private:
+    Point pos;
+    std::string name;
 
-   Mar operator = (const Mar& other);
-   bool operator == (const Mar& other) const;
+public:
+    /**
+     * @brief Constructor implicit.
+     */
+    Mar();
+
+    /**
+     * @brief Constructor cu pozitie si denumire.
+     * @param p Pozitia marului.
+     * @param n Denumirea sau tipul marului.
+     */
+    Mar(const Point& p, const std::string& n = "Mar");
+
+    /**
+     * @brief Returneaza pozitia marului.
+     * @return Coordonatele marului.
+     */
+    Point GetPosition() const;
+
+    /**
+     * @brief Returneaza numele marului.
+     * @return Numele marului.
+     */
+    std::string GetName() const;
+
+    /**
+     * @brief Verifica egalitatea dintre doua mere.
+     * @param other Celalalt obiect Mar.
+     * @return true daca au aceeasi pozitie si acelasi nume.
+     */
+    bool operator==(const Mar& other) const;
 };
 
-std::istream& operator >> (std::istream& in, Mar& mar);
-std::ostream& operator << (std::ostream& out, const Mar& mar);
+#endif

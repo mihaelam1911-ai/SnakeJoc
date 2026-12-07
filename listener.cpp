@@ -1,7 +1,8 @@
 #include "listener.hpp"
-
 #include <iostream>
 
-int Listener::GetKeyPressed() {
-    return std::cin.get();
+int Listener::GetKeyPressed() const {
+    int key = 0;
+    std::cin >> key;
+    return key;
 }
