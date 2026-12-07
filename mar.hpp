@@ -1,19 +1,21 @@
-#pragma once
+#ifndef MAR_HPP
+#define MAR_HPP
 
-#include <iostream>
 #include "point.hpp"
+#include <string>
 
 class Mar {
-   Point _position;
-public:
-   Mar();
-   Mar(const Point& position);
-   Mar(const Mar& other);
-   Point GetPosition() const;
+private:
+    Point pos;
+    std::string name;
 
-   Mar operator = (const Mar& other);
-   bool operator == (const Mar& other) const;
+public:
+    Mar();
+    Mar(const Point& p, const std::string& n = "Mar");
+
+    Point GetPosition() const;
+    std::string GetName() const;
+    bool operator==(const Mar& other) const;
 };
 
-std::istream& operator >> (std::istream& in, Mar& mar);
-std::ostream& operator << (std::ostream& out, const Mar& mar);
+#endif

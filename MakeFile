@@ -1,10 +1,29 @@
-all: SnakeGame
+CXX = g++
+AR = ar
+CXXFLAGS = -std=c++17 -Wall -Wextra
 
-SnakeGame: point.o directii.o mar.o placa.o snake.o painter.o listener.o gameEngine.o main.o
-	g++ -o Snake.exe point.o directii.o mar.o placa.o snake.o painter.o listener.o gameEngine.o main.o
+DATA_LIBS = libpoint.a libmar.a libplaca.a libsnake.a
+APP_OBJS = main.o abstractPainter.o directii.o gameEngine.o listener.o painter.o
 
-%.o: %.cpp $(wildcard *.hpp)
-	g++ $< -o $@ -c
+all: snake
+
+libpoint.a: point.o
+	$(AR) rcs $@ $^
+
+libmar.a: mar.o
+	$(AR) rcs $@ $^
+
+libplaca.a: placa.o
+	$(AR) rcs $@ $^
+
+libsnake.a: snake.o
+	$(AR) rcs $@ $^
+
+snake: $(APP_OBJS) $(DATA_LIBS)
+	$(CXX) $(CXXFLAGS) -o $@ $(APP_OBJS) -L. -lpoint -lmar -lplaca -lsnake
+
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-	rm -f *.o *.exe
+	rm -f *.o *.a snake snake.exe

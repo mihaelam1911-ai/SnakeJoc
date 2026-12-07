@@ -1,9 +1,14 @@
-#pragma once
+#ifndef ABSTRACTPAINTER_HPP
+#define ABSTRACTPAINTER_HPP
 
 #include "point.hpp"
+#include <string>
 
-struct AbstractPainter {
-   virtual ~AbstractPainter() {}
-   virtual void DrawImage(Point topLeft, Point bottomRight, char** image) = 0;
-   virtual void WriteText(Point position, char* text) = 0;
+class AbstractPainter {
+public:
+    virtual ~AbstractPainter() = default;
+    virtual void DrawImage(const Point& topLeft, const Point& bottomRight, const std::string& image) const = 0;
+    virtual void WriteText(const Point& pos, const std::string& text) const = 0;
 };
+
+#endif
