@@ -1,10 +1,8 @@
-all: SnakeGame
+CXX = g++
+CXXFLAGS = -std=c++17 -Wall -Wextra
 
-SnakeGame: point.o directii.o mar.o placa.o snake.o painter.o listener.o gameEngine.o main.o
-	g++ -o Snake.exe point.o directii.o mar.o placa.o snake.o painter.o listener.o gameEngine.o main.o
-
-%.o: %.cpp $(wildcard *.hpp)
-	g++ $< -o $@ -c
+snake: main.cpp abstractPainter.cpp directii.cpp gameEngine.cpp listener.cpp mar.cpp painter.cpp placa.cpp point.cpp snake.cpp
+	$(CXX) $(CXXFLAGS) -o snake main.cpp abstractPainter.cpp directii.cpp gameEngine.cpp listener.cpp mar.cpp painter.cpp placa.cpp point.cpp snake.cpp
 
 clean:
-	rm -f *.o *.exe
+	rm -f snake snake.exe

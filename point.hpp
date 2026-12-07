@@ -1,17 +1,21 @@
-#pragma once
+// point.hpp
+#ifndef POINT_HPP
+#define POINT_HPP
 
 #include <iostream>
 
-struct Point {
-   int x;
-   int y;
+class Point {
+public:
+    int x = 0;
+    int y = 0;
 
-   Point(int _x = 0, int _y = 0);
-   Point(const Point& other);
+    Point() = default;
+    Point(int xVal, int yVal);
 
-   Point operator = (const Point& other);
-   bool operator == (const Point& other) const;
+    bool operator==(const Point& other) const;
+    bool operator<(const Point& other) const;
 };
 
-std::istream& operator >> (std::istream& in, Point& point);
-std::ostream& operator << (std::ostream& out, const Point& point);
+std::ostream& operator<<(std::ostream& os, const Point& p);
+
+#endif

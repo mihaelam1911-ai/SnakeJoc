@@ -1,44 +1,42 @@
 #include "snake.hpp"
 
-Snake::Snake() {
-    _nr_segments = 1;
-    _segments[0].x = 0;
-    _segments[0].y = 0;
+Snake::Snake() : playerName("Player"), score(0) {
+    body.push_back(Point(5, 5));
 }
 
-Snake::Snake(const Point &_position) {
-    _nr_segments = 1;
-    _segments[0] = _position;
+Snake::Snake(const Point& startPos, const std::string& name) : playerName(name), score(0) {
+    body.push_back(startPos);
 }
 
-void Snake::Move(Direction direction) {
-    // fiecare segment preia pozitia segmentului din fata lui
-    for (int i = _nr_segments - 1; i > 0; --i) {
-        _segments[i] = _segments[i - 1];
-    }
-    // capul se deplaseaza in directia ceruta
-    switch (direction) {
-        case Direction::Top:    _segments[0].y -= 1; break;
-        case Direction::Bottom: _segments[0].y += 1; break;
-        case Direction::Left:   _segments[0].x -= 1; break;
-        case Direction::Right:  _segments[0].x += 1; break;
-    }
+void Snake::Move(Direction dir) {
+    Point head = body.front();
+    if (dir == Direction::Up) head.y -= 1;
+    if (dir == Direction::Down) head.y += 1;
+    if (dir == Direction::Left) head.x -= 1;
+    if (dir == Direction::Right) head.x += 1;
+
+    body.push_front(head);
+    body.pop_back();
 }
 
 int Snake::GetSize() const {
-    return _nr_segments;
+    return static_cast<int>(body.size());
 }
 
 Point Snake::GetPosition() const {
-    return _segments[0];
+    return body.front();
 }
 
-void Snake::Eat(const Mar &mar) {
-    Point head = _segments[0];
-    Point pos = mar.GetPosition();
-    if (head.x == pos.x && head.y == pos.y && _nr_segments < 100) {
-        // sarpele creste cu un segment, la coada
-        _segments[_nr_segments] = _segments[_nr_segments - 1];
-        ++_nr_segments;
-    }
+void Snake::Eat(const Mar& apple) {
+    (void)apple;
+    body.push_back(body.back());
+    score += 10;
+}
+
+int Snake::GetScore() const {
+    return score;
+}
+
+std::string Snake::GetName() const {
+    return playerName;
 }
