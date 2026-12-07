@@ -1,4 +1,5 @@
 CXX = g++
+<<<<<<< HEAD
 CXXFLAGS = -std=c++17 -Wall -Wextra
 
 snake: main.cpp abstractPainter.cpp directii.cpp gameEngine.cpp listener.cpp mar.cpp painter.cpp placa.cpp point.cpp snake.cpp
@@ -6,3 +7,38 @@ snake: main.cpp abstractPainter.cpp directii.cpp gameEngine.cpp listener.cpp mar
 
 clean:
 	rm -f snake snake.exe
+=======
+AR = ar
+CXXFLAGS = -std=c++17 -Wall -Wextra
+
+DATA_LIBS = libpoint.a libmar.a libplaca.a libsnake.a
+APP_OBJS = main.o abstractPainter.o directii.o gameEngine.o listener.o painter.o
+TEST_BIN = tests/test_data
+
+all: snake
+
+libpoint.a: point.o
+	$(AR) rcs $@ $^
+
+libmar.a: mar.o
+	$(AR) rcs $@ $^
+
+libplaca.a: placa.o
+	$(AR) rcs $@ $^
+
+libsnake.a: snake.o
+	$(AR) rcs $@ $^
+
+snake: $(APP_OBJS) $(DATA_LIBS)
+	$(CXX) $(CXXFLAGS) -o $@ $(APP_OBJS) -L. -lpoint -lmar -lplaca -lsnake
+
+test: $(DATA_LIBS) directii.o tests/test_data.cpp
+	$(CXX) $(CXXFLAGS) -I. tests/test_data.cpp directii.o -L. -lpoint -lmar -lplaca -lsnake -o $(TEST_BIN)
+	./$(TEST_BIN)
+
+%.o: %.cpp
+	$(CXX) $(CXXFLAGS) -c $< -o $@
+
+clean:
+	rm -f *.o *.a snake snake.exe tests/test_data tests/test_data.exe
+>>>>>>> lab06
