@@ -51,10 +51,5 @@ void GameEngine::Run() {
     }
     std::cout << "\n";
 
-    Painter* concretePainter = dynamic_cast<Painter*>(painter.get());
-    if (concretePainter) {
-        concretePainter->SaveScore(snake->GetName(), snake->GetScore());
-    }
-
     painter->DrawImage(Point(0, 0), Point(board->GetWidth(), board->GetHeight()), "Placa");
 }

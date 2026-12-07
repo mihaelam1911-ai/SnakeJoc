@@ -1,3 +1,4 @@
+
 #include "point.hpp"
 
 Point::Point(int xVal, int yVal) : x(xVal), y(yVal) {}
